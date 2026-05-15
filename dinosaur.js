@@ -4,7 +4,7 @@ let game = document.getElementById("game");
 let restartBtn = document.getElementById("restartBtn");
 
 let isJumping = false;
-let gravity = 0.9;
+let gravity = 1;
 let position = 0;
 let runFrame = 1;
 let runSpeed = 5;
@@ -63,7 +63,7 @@ function moveTree() {
       treePosition = 600;
 
       // Set random tree height in between 50px-70px after 200 score
-      if (score > 200) {
+      if (score > 100) {
         const randomHeight = Math.floor(Math.random() * 20) + 50;
         tree.style.height = randomHeight + "px";
         tree.style.width = 48 * (randomHeight / 100) + "px";
