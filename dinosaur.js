@@ -68,6 +68,7 @@ function moveTree() {
         tree.style.height = randomHeight + "px";
         tree.style.width = 48 * (randomHeight / 100) + "px";
       }
+
       else {
         tree.style.height = "50px";
         tree.style.width = "24px";
@@ -252,9 +253,37 @@ function restartGame() {
     });
   }
 }
+function moveTree() {
+  treeIntervalId = setInterval(() => {
+    if (gameOver) return;
+
+    treePosition -= runSpeed;
+
+    // When the tree is out of the screen
+    // reset the tree position to the right again
+    if (treePosition < -40) {
+      treePosition = 600;
+
+      // Set random tree height in between 50px-70px after 200 score
+      if (score > 200) {
+        const randomHeight = Math.floor(Math.random( within(1000)) );
+        tree.style.height = randomHeight + "px";
+        tree.style.width = 48 * (randomHeight / 100) + "px";
+      }
+      
+      else {
+        tree.style.height = "50px";
+        tree.style.width = "24px";
+      }
+    }
+    tree.style.left = treePosition + "px";
+  }, 20);
+}
+
 
 // Add restart button event listener
 restartBtn.addEventListener("click", restartGame);
 
 checkCollision();
 startScore();
+onclick(restartBtn());
